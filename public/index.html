@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore o fascinante mundo dos animais marinhos com interações, curiosidades, quiz e animações vibrantes!">
+    <title>Animais Marinhos - Vida Sob as Ondas</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo: #012b3b;
+            --cor-texto: #ffffff;
+            --cor-destaque: #00bcd4;
+            --cor-card: #014b5d;
+            --cor-alerta: #ff9800;
+            --cor-secundaria: #0288d1;
+            --cor-gradiente: linear-gradient(to bottom, var(--cor-fundo), #001822);
+        }
+
+        body.claro {
+            --cor-fundo: #e0f7fa;
+            --cor-texto: #001f29;
+            --cor-card: #b2ebf2;
+            --cor-destaque: #00796b;
+            --cor-secundaria: #004d40;
+            --cor-gradiente: linear-gradient(to bottom, var(--cor-fundo), #b3e5fc);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: var(--cor-gradiente);
+            color: var(--cor-texto);
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--cor-card);
+            border-bottom: 4px solid var(--cor-destaque);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: .3rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            padding: .8rem;
+            background: var(--cor-destaque);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--cor-alerta);
+        }
+
+        .modo {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: .6rem 1.2rem;
+            background: var(--cor-destaque);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #fff;
+            z-index: 200;
+        }
+
+        .hero {
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero img {
+            max-width: 85%;
+            border-radius: 12px;
+            margin-top: 1rem;
+            box-shadow: 0 0 25px rgba(0, 0, 0, .5);
+            animation: flutuar 6s ease-in-out infinite alternate;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.2rem;
+        }
+
+        .botoes {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: var(--cor-secundaria);
+            border: none;
+            color: #fff;
+            padding: .9rem 1.6rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: .3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: var(--cor-alerta);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 2.5rem 1rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .cards {
+            display: grid;
+            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .card {
+            background: var(--cor-card);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .3);
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px var(--cor-destaque);
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .galeria img {
+            width: 100%;
+            border-radius: 10px;
+            transition: .4s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.2);
+        }
+
+        details {
+            background: var(--cor-card);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: .8rem;
+            cursor: pointer;
+        }
+
+        #quiz {
+            background: var(--cor-card);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.2rem;
+            background: var(--cor-card);
+            margin-top: 2rem;
+            font-size: .9rem;
+        }
+    </style>
+    <!-- Bibliotecas -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button class="modo" id="btnModo">🌙</button>
+    <header>
+        <h1>Animais Marinhos</h1>
+        <p>Explore, aprenda e proteja os oceanos!</p>
+    </header>
+    <nav>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#fatos">Fatos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#fichas">Espécies</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#conservacao">Conservação</a>
+    </nav>
+    <main>
+        <section class="hero">
+            <p>Conheça espécies incríveis, curiosidades, desafios ambientais e como cada um de nós pode ajudar a proteger a vida marinha.</p>
+            <img src="https://s2.glbimg.com/dRETZNoqKUeQTEB9UJ4PJWRLZFU=/e.glbimg.com/og/ed/f/original/2022/06/06/img1-vida-nos-pontos-mais-profundos-dos-oceanos-site.jpg" alt="Oceano profundo">
+            <div class="botoes">
+                <button id="abrirIA" class="cta" aria-label="Iniciar reconhecimento facial"> Reconhecimento Facial </button>
+                <button id="btnAbrirChatbot" class="ghost" aria-label="Abrir chatbot" aria-controls="chatbotPanel" aria-expanded="false"> 💬 Chatbot </button>
+                <button id="btnSomMar" class="ghost" aria-label="Tocar som do mar"> 🌊 Som do Mar </button>
+            </div>
+        </section>
+        <section id="curiosidades">
+            <h2>Curiosidades</h2>
+            <ul class="curiosidades">
+                <li>Mais de 80% do oceano ainda é desconhecido.</li>
+                <li>Os tubarões existem há mais de 400 milhões de anos — antes dos dinossauros.</li>
+                <li>Algumas águas-vivas são bioluminescentes e brilham no escuro!</li>
+                <li>O polvo tem três corações e sangue azul.</li>
+            </ul>
+        </section>
+        <section id="fatos">
+            <h2>Fatos e Ciência</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Recifes de Coral</h3>
+                    <p>Responsáveis por abrigar 25% da vida marinha.</p>
+                </div>
+                <div class="card">
+                    <h3>Fito e Zooplâncton</h3>
+                    <p>Formam a base alimentar dos oceanos.</p>
+                </div>
+                <div class="card">
+                    <h3>Aquecimento Global</h3>
+                    <p>Provoca branqueamento dos corais e afeta espécies sensíveis.</p>
+                </div>
+            </div>
+        </section>
+        <section id="galeria">
+            <h2>🚨 Animais em extinção 🚨</h2>
+            <div class="galeria">
+                <figure>
+                    <img src=https://gorgulho.com/wp-content/uploads/2023/05/24.jpg" alt="Peixes coloridos">
+                    <figcaption>O peixe-boi está ameaçado de extinção, e sua preservação é urgente para manter o equilíbrio dos ecossistemas aquáticos. Cada ação conta para proteger essa espécie vulnerável.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://c.files.bbci.co.uk/106AF/production/_118474276_233142c6-6596-44ea-a829-51545006a740.jpg" alt="Baleia">
+                    <figcaption>A vaquita, o menor cetáceo do mundo, está criticamente ameaçada de extinção, e esforços imediatos são essenciais para salvar esta espécie única.</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://media.istockphoto.com/id/1283550388/pt/foto/mother-and-young-alaska-sea-otter-sea-otter-enhydra-lutris-prince-william-sound-alaska-cold.jpg?s=612x612&w=0&k=20&c=jCwrNNQW9fQUENNmPFTbrF0dQkibjFa5BW8hbp7OH-Q=" alt="Tartaruga">
+                    <figcaption>As lontras estão enfrentando sérios riscos de extinção devido à perda de habitat e poluição, tornando vital a proteção de rios e ecossistemas aquáticos.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="fichas">
+            <h2>Fichas de Espécies</h2>
+            <div class="cards">
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/1438622332/pt/foto/green-sea-turtle-swimming-below-the-oceans-surface.jpg?s=612x612&w=0&k=20&c=wEeQCyEO1C7atMzmlvSfKSgUvw7baU99gteNk_7-Z08=" alt="Tartaruga Marinha" style="width:100%;border-radius:10px;">
+                    <h3>Tartaruga Marinha</h3>
+                    <p><b>Habitat:</b> Oceanos tropicais e subtropicais</p>
+                    <p><b>Alimentação:</b> Água-viva, algas e pequenos invertebrados</p>
+                    <p><b>Curiosidades:</b> Podem viver mais de 80 anos e retornam à mesma praia onde nasceram para desovar.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://images.pexels.com/photos/4666753/pexels-photo-4666753.jpeg" alt="Baleia Jubarte" style="width:100%;border-radius:10px;">
+                    <h3>Baleia Jubarte</h3>
+                    <p><b>Habitat:</b> Oceanos de águas frias e temperadas</p>
+                    <p><b>Alimentação:</b> Krill e peixes pequenos</p>
+                    <p><b>Curiosidades:</b> Conhecidas por seu canto complexo, que pode durar até 20 minutos.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Octopus2.jpg" alt="Polvo" style="width:100%;border-radius:10px;">
+                    <h3>Polvo</h3>
+                    <p><b>Habitat:</b> Recifes, fundos arenosos e cavernas submarinas</p>
+                    <p><b>Alimentação:</b> Caranguejos, camarões e moluscos</p>
+                    <p><b>Curiosidades:</b> Possuem três corações e podem mudar de cor rapidamente para se camuflar.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/155381239/pt/foto/peixe-le%C3%A3o.jpg?s=612x612&w=0&k=20&c=6mOfswkZt6dzrVuXggbbgUnDmvzjkQ1VDw5C5tEreN8=" alt="Peixe-leão" style="width:100%;border-radius:10px;">
+                    <h3>Peixe-leão</h3>
+                    <p><b>Habitat:</b> Recifes tropicais, principalmente no Indo-Pacífico</p>
+                    <p><b>Alimentação:</b> Peixes pequenos e crustáceos</p>
+                    <p><b>Curiosidades:</b> Possui espinhos venenosos e é considerado invasor em algumas regiões, causando desequilíbrio ecológico.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/486560450/pt/foto/criaturas-do-mar.jpg?s=612x612&w=0&k=20&c=GYJj6fK9x6fjGkP5BbFqCku6zF-CdsKvDPvmmFZs7e4=" alt="Tubarão-martelo" style="width:100%;border-radius:10px;">
+                    <h3>Tubarão-martelo</h3>
+                    <p><b>Habitat:</b> Águas tropicais e subtropicais, próximo a recifes e oceano aberto</p>
+                    <p><b>Alimentação:</b> Peixes, lulas, raias e crustáceos</p>
+                    <p><b>Curiosidades:</b> A cabeça em forma de martelo aumenta o campo de visão e a percepção elétrica para localizar presas.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/599102452/pt/foto/amphiprion-percula-nata%C3%A7%C3%A3o.jpg?s=612x612&w=0&k=20&c=EMHJGiAiR1jsltJpYR7y-VY5oiDHEnND4TD8MKYVcCw=" alt="Peixe-palhaço" style="width:100%;border-radius:10px;">
+                    <h3>Peixe-palhaço</h3>
+                    <p><b>Habitat:</b> Recifes de coral do Indo-Pacífico</p>
+                    <p><b>Alimentação:</b> Algas, zooplâncton e restos orgânicos</p>
+                    <p><b>Curiosidades:</b> Possuem relação simbiótica com anêmonas, que os protegem de predadores.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/1146065200/pt/foto/manta-ray-in-the-indian-ocean-maldives.jpg?s=612x612&w=0&k=20&c=T_dU0rK9aabzgtXCpUUYsMFV0ARcoX1bhgKRIc0VRus=" alt="Manta gigante" style="width:100%;border-radius:10px;">
+                    <h3>Manta gigante</h3>
+                    <p><b>Habitat:</b> Oceanos tropicais e subtropicais</p>
+                    <p><b>Alimentação:</b> Plâncton, pequenos peixes</p>
+                    <p><b>Curiosidades:</b> Podem atingir até 7 metros de envergadura e são conhecidas por saltos acrobáticos fora da água.</p>
+                </div>
+                <div class="card species-card">
+                    <img src="https://media.istockphoto.com/id/94323862/pt/foto/golfinho-saltar-fora-da-%C3%A1gua-do-mar.jpg?s=612x612&w=0&k=20&c=vJzTux0Dy1dO7r_jVWm9GakDrqhZ0QljQg0MEWqVPTU=" alt="Golfinho" style="width:100%;border-radius:10px;">
+                    <h3>Golfinho</h3>
+                    <p><b>Habitat:</b> Oceanos temperados e tropicais</p>
+                    <p><b>Alimentação:</b> Peixes e lulas</p>
+                    <p><b>Curiosidades:</b> Extremamente inteligentes, utilizam ecolocalização para se orientar e caçar.</p>
+                </div>
+            </div>
+        </section>
+        <section id="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Como posso proteger os oceanos?</summary>
+                <p>Reduzindo plástico, apoiando projetos ambientais e consumindo peixe de pesca sustentável.</p>
+            </details>
+            <details>
+                <summary>Sobre o que estudamos aqui?</summary>
+                <p>Vida marinha, ecossistemas e ameaças ambientais.</p>
+            </details>
+            <details>
+                <summary>Quais animais estão ameaçados de extinção?</summary>
+                <p>Baleias, tubarões, tartarugas marinhas e corais estão sob alto risco devido à ação humana.</p>
+            </details>
+            <details>
+                <summary>O que causa o aquecimento dos oceanos?</summary>
+                <p>O aumento de gases de efeito estufa e o aquecimento global.</p>
+            </details>
+            <details>
+                <summary>O que é bioluminescência?</summary>
+                <p>É a capacidade de alguns seres vivos emitirem luz naturalmente.</p>
+            </details>
+        </section>
+        <section id="quiz">
+            <h2>Quiz Marinho</h2>
+            <p>Qual desses é um mamífero marinho?</p>
+            <button onclick="responderQuiz('golfinho')">🐬 Golfinho</button>
+            <button onclick="responderQuiz('tubarao')">🦈 Tubarão</button>
+            <button onclick="responderQuiz('polvo')">🐙 Polvo</button>
+            <p id="resultadoQuiz"></p>
+        </section>
+        <section id="conservacao">
+            <h2>Preservação e Ações</h2>
+            <p>Os oceanos produzem mais de 50% do oxigênio da Terra. Protegê-los é proteger a vida!</p>
+            <ul>
+                <li>Evite plásticos descartáveis</li>
+                <li>Respeite áreas marinhas protegidas</li>
+                <li>Consuma peixes de pesca sustentável</li>
+            </ul>
+        </section>
+        <!-- Chatbot -->
+        <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>; <df-messenger intent="WELCOME" chat-title="ECOBOT" agent-id="6c106d6c-eef7-41db-92b4-5bf82848937e" language-code="pt-br">
+        </df-messenger>
+        <footer>&copy; <span id="ano"></span> Animais Marinhos | Cuidando do futuro azul 🌊</footer>
+        <audio id="audioMar" src="https://cdn.pixabay.com/download/audio/2021/10/19/audio_86464a32a8.mp3?filename=sea-waves-ambient-7075.mp3"></audio>
+        <!-- Modal da câmera (inicialmente escondido) -->
+        <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+            <div class="modal-content">
+                <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+                <h2 class="modal-title">Reconhecimento Facial</h2>
+                <div class="video-wrap">
+                    <video id="video" autoplay muted playsinline></video>
+                </div>
+                <div class="controls">
+                    <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+                </div>
+                <p id="modalStatus" class="modal-status">Aguardando...</p>
+                <canvas id="fotoCanvas" style="display:none;"></canvas>
+            </div>
+        </div>
+        <!-- Script principal -->
+        <script defer src="script.js"></script>
+</body>
+
+</html>
